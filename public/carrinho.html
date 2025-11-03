@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Carrinho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>🛒 Meu Carrinho</h1>
+
+  <table id="tabela">
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Preço</th>
+        <th>Qtd</th>
+        <th>Remover</th>
+      </tr>
+    </thead>
+    <tbody id="listaCarrinho"></tbody>
+  </table>
+
+  <h2>Total: R$ <span id="total"></span></h2>
+
+  <br>
+  <a href="vendas.html" class="btn-voltar">⬅ Voltar às compras</a>
+  <button id="finalizar" class="btn-criar">✅ Finalizar Compra</button>
+
+  <script>
+    function carregarCarrinho() {
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      const corpo = document.getElementById("listaCarrinho");
+      const totalEl = document.getElementById("total");
+      corpo.innerHTML = "";
+      let total = 0;
+
+      carrinho.forEach((p, index) => {
+        total += p.preco * p.qtd;
+        corpo.innerHTML += `
+          <tr>
+            <td>${p.nome}</td>
+            <td>R$ ${p.preco.toFixed(2)}</td>
+            <td>${p.qtd}</td>
+            <td><button class="excluir" onclick="remover(${index})">❌</button></td>
+          </tr>
+        `;
+      });
+
+      totalEl.textContent = total.toFixed(2);
+    }
+
+    function remover(i) {
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      carrinho.splice(i, 1);
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      carregarCarrinho();
+    }
+
+    document.getElementById("finalizar").onclick = () => {
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+      }
+      alert("Compra finalizada com sucesso! 🎉");
+      localStorage.removeItem("carrinho");
+      carregarCarrinho();
+    }
+
+    carregarCarrinho();
+  </script>
+
+</body>
+</html>

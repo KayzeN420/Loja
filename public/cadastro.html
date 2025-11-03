@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Produto - TechProdutos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Cadastrar Produto</h1>
+
+  <form id="formProduto">
+    <input type="text" id="nome" placeholder="Nome do Produto" required>
+    <input type="number" id="preco" placeholder="Preço (Ex: 19.90)" required>
+    <input type="number" id="quantidade" placeholder="Quantidade" required>
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <a href="vendas.html" class="btn-voltar">⬅ Voltar à Loja</a>
+
+  <!-- Popup de Sucesso -->
+  <div id="popupSucesso">✅ Produto cadastrado com sucesso!</div>
+
+  <script>
+    const form = document.getElementById("formProduto");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value;
+      const preco = document.getElementById("preco").value;
+      const quantidade = document.getElementById("quantidade").value;
+
+      await fetch("/produtos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nome, preco, quantidade })
+      });
+
+      form.reset();
+
+      // POPUP NEON ANIMADO
+      const popup = document.getElementById("popupSucesso");
+      popup.classList.add("show");
+      setTimeout(() => popup.classList.remove("show"), 2500);
+    });
+  </script>
+
+</body>
+</html>
